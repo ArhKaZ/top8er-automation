@@ -30,10 +30,11 @@ EVENT_PRESETS = {
         "highlight_color": "#204d74",
     },
     "sauria": {
-        "logo": DATA_DIR / "logo_sauria.png",
-        "background": DATA_DIR / "background_sauria.png",
-        "main_color": "#182A45",
-        "highlight_color": "#204d74",
+        "logo": DATA_DIR / "sauria/logo_sauria.png",
+        "background": DATA_DIR / "sauria/background_sauria.png",
+        "main_color": "#3f3b64",
+        "highlight_color": "#92182f",
+        "font": DATA_DIR / "sauria/Shimura-Rp7jE.ttf",
     },
 }
 
