@@ -35,6 +35,7 @@ EVENT_PRESETS = {
         "main_color": "#3f3b64",
         "highlight_color": "#92182f",
         "font": DATA_DIR / "sauria/Shimura-Rp7jE.ttf",
+        "checkboxes": {"blacksquares": False},
     },
 }
 
@@ -62,6 +63,12 @@ def apply_event_preset(args):
     args.background = args.background or preset.get("background")
     args.logo = args.logo or preset.get("logo")
     args.font = args.font or preset.get("font")
+
+
+def apply_event_preset_checkboxes(event_name: str, checkboxes: dict):
+    preset = EVENT_PRESETS.get(event_name, {})
+    for name, value in (preset.get("checkboxes") or {}).items():
+        checkboxes[name] = bool(value)
 
 
 def normalize(text: str) -> str:
@@ -602,6 +609,7 @@ def main():
     print(f"[2/4] POST import du tournoi : {args.tournament_link}")
     imported_html = import_tournament(session, csrf, args.tournament_link)
     fields, checkboxes, roster, csrf2 = parse_form1_fields(imported_html)
+    apply_event_preset_checkboxes(args.event, checkboxes)
     if csrf2:
         csrf = csrf2
     if "btext" in fields:
