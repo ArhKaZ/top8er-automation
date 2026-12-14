@@ -516,6 +516,7 @@ def open_for_review(tournament_link, fields, checkboxes, font_file, background, 
         for name, value in fields.items():
             if name in SKIP_FIELDS:
                 continue
+            value = str(value)
             is_select = name in GLOBAL_SELECT_NAMES or name.endswith(SELECT_SUFFIXES)
             locator = page.locator(f"form.form1 [name='{name}']")
             if locator.count() == 0:
